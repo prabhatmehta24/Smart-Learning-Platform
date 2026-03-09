@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Learning Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <h2>Campus Learn</h2>
+            </div>
+            <nav class="nav-main">
+                <button class="nav-btn active" data-section="dashboard">Dashboard</button>
+                <button class="nav-btn" data-section="courses">Courses</button>
+                <button class="nav-btn" data-section="profile">Profile</button>
+                <button class="nav-btn" data-section="settings">Settings</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="main-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-content">
+                <div class="user-info">
+                    <img src="https://via.placeholder.com/60/4A90E2/FFFFFF?text=AS" alt="Profile" class="user-avatar">
+                    <div class="user-details">
+                        <h4 id="sidebar-user-name">Alex Student</h4>
+                        <p class="text-secondary">Student</p>
+                    </div>
+                </div>
+                <nav class="sidebar-nav">
+                    <button class="sidebar-btn active" data-section="dashboard">
+                        <span class="icon">📊</span>
+                        Dashboard
+                    </button>
+                    <button class="sidebar-btn" data-section="courses">
+                        <span class="icon">📚</span>
+                        My Courses
+                    </button>
+                    <button class="sidebar-btn" data-section="videos">
+                        <span class="icon">🎥</span>
+                        Video Lectures
+                    </button>
+                    <button class="sidebar-btn" data-section="profile">
+                        <span class="icon">👤</span>
+                        Profile
+                    </button>
+                    <button class="sidebar-btn" data-section="settings">
+                        <span class="icon">⚙️</span>
+                        Settings
+                    </button>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <div class="section-header">
+                    <h1>Dashboard</h1>
+                    <p class="text-secondary">Welcome back to your learning journey!</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📚</div>
+                        <div class="stat-content">
+                            <h3 id="enrolled-courses">0</h3>
+                            <p>Enrolled Courses</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-content">
+                            <h3 id="completion-rate">0%</h3>
+                            <p>Completion Rate</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🏆</div>
+                        <div class="stat-content">
+                            <h3 id="achievements-count">0</h3>
+                            <p>Achievements</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📅</div>
+                        <div class="stat-content">
+                            <h3 id="streak-count">0</h3>
+                            <p>Day Streak</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h3>Recent Activities</h3>
+                        <div id="recent-activities" class="activities-list">
+                            <div class="activity-item">
+                                <span class="activity-icon">📖</span>
+                                <div class="activity-content">
+                                    <p>Completed "Introduction to Programming"</p>
+                                    <span class="activity-time">2 hours ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Quick Access</h3>
+                        <div class="quick-access-grid">
+                            <button class="quick-access-btn" onclick="showSection('courses')">
+                                <span class="icon">📚</span>
+                                Browse Courses
+                            </button>
+                            <button class="quick-access-btn" onclick="showSection('videos')">
+                                <span class="icon">🎥</span>
+                                Watch Videos
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Courses Section -->
+            <section id="courses" class="section">
+                <div class="section-header">
+                    <h1>Courses</h1>
+                    <p class="text-secondary">Explore and manage your learning path</p>
+                </div>
+                <div id="courses-grid" class="courses-grid">
+                    <!-- Courses will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Video Lectures Section -->
+            <section id="videos" class="section">
+                <div class="section-header">
+                    <h1>Video Lectures</h1>
+                    <p class="text-secondary">Watch course lectures and educational videos</p>
+                </div>
+                <div id="videos-grid" class="videos-grid">
+                    <!-- Videos will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profile" class="section">
+                <div class="section-header">
+                    <h1>Profile</h1>
+                    <p class="text-secondary">Manage your profile information</p>
+                </div>
+                <div class="profile-grid">
+                    <div class="profile-card">
+                        <div class="profile-avatar">
+                            <img src="https://via.placeholder.com/120/4A90E2/FFFFFF?text=AS" alt="Profile Picture">
+                        </div>
+                        <div class="profile-info">
+                            <div class="form-group">
+                                <label class="form-label">Name</label>
+                                <div class="editable-field">
+                                    <input type="text" id="profile-name" class="form-control" value="Alex Student">
+                                    <button class="btn btn--sm btn--primary" onclick="saveProfileName()">Save</button>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Student ID</label>
+                                <input type="text" class="form-control" value="CS2025001" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" value="alex@campus.edu" readonly>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-card">
+                        <h3>Progress Reports</h3>
+                        <div id="progress-chart-container" style="position: relative; height: 300px;">
+                            <canvas id="progress-chart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-card">
+                        <h3>Achievements</h3>
+                        <div class="achievements-grid">
+                            <div class="achievement-badge">
+                                <span class="badge-icon">🎯</span>
+                                <span class="badge-name">First Course</span>
+                            </div>
+                            <div class="achievement-badge">
+                                <span class="badge-icon">⚡</span>
+                                <span class="badge-name">Quick Learner</span>
+                            </div>
+                            <div class="achievement-badge locked">
+                                <span class="badge-icon">🏆</span>
+                                <span class="badge-name">Expert</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="section">
+                <div class="section-header">
+                    <h1>Settings</h1>
+                    <p class="text-secondary">Customize your learning experience</p>
+                </div>
+                
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <h3>Preferences</h3>
+                        <div class="settings-options">
+                            <div class="setting-item">
+                                <label class="setting-label">
+                                    Theme
+                                    <select id="theme-select" class="form-control">
+                                        <option value="light">Light</option>
+                                        <option value="dark">Dark</option>
+                                    </select>
+                                </label>
+                            </div>
+                            
+                            <div class="setting-item">
+                                <label class="setting-label">
+                                    Language
+                                    <select class="form-control">
+                                        <option>English</option>
+                                        <option>Spanish</option>
+                                        <option>French</option>
+                                    </select>
+                                </label>
+                            </div>
+                            
+                            <div class="setting-item">
+                                <label class="setting-label">
+                                    Video Quality
+                                    <select class="form-control">
+                                        <option>Auto</option>
+                                        <option>720p</option>
+                                        <option>480p</option>
+                                        <option>360p</option>
+                                    </select>
+                                </label>
+                            </div>
+                            
+                            <div class="setting-item">
+                                <label class="setting-checkbox">
+                                    <input type="checkbox" checked>
+                                    Email Notifications
+                                </label>
+                            </div>
+                            
+                            <div class="setting-item">
+                                <label class="setting-checkbox">
+                                    <input type="checkbox" checked>
+                                    Sound Effects
+                                </label>
+                            </div>
+                            
+                            <div class="setting-item">
+                                <label class="setting-checkbox">
+                                    <input type="checkbox">
+                                    Offline Sync
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Course Detail Modal -->
+    <div id="course-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-course-title">Course Title</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="modal-course-content">
+                    <!-- Course content will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Lecture Modal -->
+    <div id="video-modal" class="modal hidden">
+        <div class="modal-content video-modal-content">
+            <div class="modal-header">
+                <h2 id="video-modal-title">Lecture Title</h2>
+                <button class="modal-close" onclick="closeVideoModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="video-container">
+                    <div class="video-player">
+                        <iframe id="lecture-video" 
+                                width="100%" 
+                                height="400" 
+                                frameborder="0" 
+                                allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="video-actions">
+                        <button class="btn btn--primary download-btn" onclick="downloadVideo()">
+                            <span class="download-icon">⬇️</span>
+                            Download Video
+                        </button>
+                        <button class="btn btn--secondary" onclick="openOriginalVideo()" target="_blank">
+                            <span class="external-icon">🔗</span>
+                            Open Original
+                        </button>
+                    </div>
+                </div>
+                <div class="lecture-content">
+                    <div class="lecture-info">
+                        <h3>Lecture Notes</h3>
+                        <p id="lecture-notes">Lecture content will appear here...</p>
+                        <div class="lecture-meta">
+                            <p><strong>Duration:</strong> <span id="lecture-duration">N/A</span></p>
+                            <p><strong>Video Source:</strong> <span id="lecture-source">Educational Content</span></p>
+                        </div>
+                    </div>
+                    <div class="lecture-controls">
+                        <button class="btn btn--primary" onclick="markLectureComplete()">Mark as Complete</button>
+                        <button class="btn btn--secondary" onclick="previousLecture()">Previous</button>
+                        <button class="btn btn--secondary" onclick="nextLecture()">Next</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Modal -->
+    <div id="quiz-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="quiz-title">Quiz</h2>
+                <button class="modal-close" onclick="closeQuizModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="quiz-content">
+                    <!-- Quiz content will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Download Modal -->
+    <div id="download-modal" class="modal hidden">
+        <div class="modal-content download-modal-content">
+            <div class="modal-header">
+                <h2>Download Video</h2>
+                <button class="modal-close" onclick="closeDownloadModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="download-info">
+                    <p><strong>Video:</strong> <span id="download-video-title">N/A</span></p>
+                    <p><strong>Source:</strong> <span id="download-video-source">YouTube</span></p>
+                    <p class="download-note">
+                        This video is hosted on YouTube. To download, please:
+                    </p>
+                    <ol class="download-steps">
+                        <li>Click "Visit YouTube" below to open the video</li>
+                        <li>Use a YouTube downloader tool or browser extension</li>
+                        <li>Or save the video link for offline viewing</li>
+                    </ol>
+                    <div class="download-actions">
+                        <button class="btn btn--primary" onclick="openOriginalVideo()" target="_blank">
+                            Visit YouTube
+                        </button>
+                        <button class="btn btn--secondary" onclick="copyVideoLink()">
+                            Copy Link
+                        </button>
+                        <button class="btn btn--outline" onclick="closeDownloadModal()">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
